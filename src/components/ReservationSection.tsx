@@ -62,7 +62,7 @@ export function ReservationSection() {
       {/* Background Dining Table Photography */}
       <div className="absolute inset-0">
         <img
-          src="/images/reservation-table.jpg"
+          src="images/reservation-table.jpg"
           alt="Set dining table at FTT Cafe & Restaurants"
           loading="lazy"
           className="h-full w-full object-cover opacity-35"

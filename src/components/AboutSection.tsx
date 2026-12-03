@@ -27,7 +27,7 @@ export function AboutSection() {
         <div className="lg:col-span-6">
           <div className="relative overflow-hidden rounded-3xl rounded-tr-[5rem] shadow-luxury">
             <img
-              src="/images/raw/ftt-interior.png"
+              src="images/raw/ftt-interior.png"
               alt="Luxurious modern dining interior at FTT Cafe & Restaurants"
               loading="lazy"
               className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"

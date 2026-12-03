@@ -75,7 +75,7 @@ export function ChefSection() {
         <div className="order-1 lg:order-2 lg:col-span-6">
           <div className="relative mx-auto max-w-sm overflow-hidden rounded-3xl border border-amber-400/25 bg-[#1D140E] shadow-luxury sm:max-w-md lg:max-w-lg">
             <img
-              src="/images/chef-anand-rashmi.jpg"
+              src="images/chef-anand-rashmi.jpg"
               alt="Executive Chef Anand Rashmi at FTT Cafe & Restaurants"
               loading="lazy"
               className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"

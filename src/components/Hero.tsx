@@ -9,7 +9,7 @@ export function Hero() {
       {/* Background Hero Photography on Right with Cinematic Blend */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-dish.jpg"
+          src="images/hero-dish.jpg"
           alt="Signature plated gourmet pasta at FTT Cafe & Restaurants"
           className="animate-hero-zoom h-full w-full object-cover object-center lg:object-right"
         />
