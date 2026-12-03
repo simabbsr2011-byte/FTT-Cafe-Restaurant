@@ -1,11 +1,35 @@
-import { useState } from 'react';
-import { ArrowRight, X, Utensils } from 'lucide-react';
-import { MENU_CATEGORIES, type MenuCategory } from '../data/siteData';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Utensils, X } from 'lucide-react';
+import { FULL_MENU_IMAGES, MENU_CATEGORIES, type MenuCategory } from '../data/siteData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export function MenuSection() {
   const { ref, isVisible } = useScrollReveal();
   const [activeCategory, setActiveCategory] = useState<MenuCategory | null>(null);
+  const [fullMenuPage, setFullMenuPage] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (fullMenuPage === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFullMenuPage(null);
+      if (e.key === 'ArrowRight') {
+        setFullMenuPage((prev) =>
+          prev === null ? null : (prev + 1) % FULL_MENU_IMAGES.length,
+        );
+      }
+      if (e.key === 'ArrowLeft') {
+        setFullMenuPage((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + FULL_MENU_IMAGES.length) % FULL_MENU_IMAGES.length,
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [fullMenuPage]);
+
+  const currentMenuImage = fullMenuPage !== null ? FULL_MENU_IMAGES[fullMenuPage] : null;
 
   return (
     <section id="menu" className="bg-[#FAF5EE] py-20 text-[#1D140E] lg:py-28">
@@ -72,7 +96,7 @@ export function MenuSection() {
         <div className="mt-12 text-center">
           <button
             type="button"
-            onClick={() => setActiveCategory(MENU_CATEGORIES[0])}
+            onClick={() => setFullMenuPage(0)}
             className="inline-flex items-center gap-2.5 rounded-full bg-[#1D140E] px-8 py-3.5 text-sm font-semibold text-[#FBF7F2] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E88B1E] hover:text-[#120B07]"
           >
             <Utensils className="h-4 w-4" />
@@ -81,13 +105,13 @@ export function MenuSection() {
         </div>
       </div>
 
-      {/* Interactive Editable Sample Menu Modal */}
+      {/* Interactive Category Preview Modal */}
       {activeCategory && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="menu-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-4"
           onClick={() => setActiveCategory(null)}
         >
           <div
@@ -97,7 +121,7 @@ export function MenuSection() {
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-400">
-                  Editable Sample Menu Preview
+                  Category Highlight
                 </p>
                 <h3 id="menu-modal-title" className="font-serif text-2xl font-bold">
                   {activeCategory.title}
@@ -132,10 +156,18 @@ export function MenuSection() {
             </div>
 
             <div className="max-h-[55vh] space-y-4 overflow-y-auto p-6">
-              <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200">
-                Sample menu layout shown below. Official dish names, pricing, and seasonal
-                availability for FTT Cafe &amp; Restaurants can be updated directly in{' '}
-                <code className="font-mono text-amber-300">src/data/siteData.ts</code>.
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200">
+                <span>Browse our complete 10-page FTT Cafe &amp; Restaurants menu book.</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(null);
+                    setFullMenuPage(0);
+                  }}
+                  className="rounded-full bg-[#E88B1E] px-4 py-1.5 font-semibold text-[#120B07] transition hover:bg-[#F5A623]"
+                >
+                  Open Full Menu
+                </button>
               </div>
 
               {activeCategory.sampleItems.map((item) => (
@@ -155,6 +187,104 @@ export function MenuSection() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Full Menu Image Book Modal */}
+      {currentMenuImage && fullMenuPage !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="FTT Cafe & Restaurants Full Menu"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/92 p-3 backdrop-blur-md sm:p-5"
+          onClick={() => setFullMenuPage(null)}
+        >
+          {/* Top Bar */}
+          <div
+            className="mb-3 flex w-full max-w-4xl items-center justify-between text-[#FBF7F2]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-400">
+                FTT Cafe &amp; Restaurants
+              </p>
+              <h3 className="font-serif text-lg font-bold sm:text-xl">
+                Official Full Menu &bull; Page {fullMenuPage + 1} of {FULL_MENU_IMAGES.length}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setFullMenuPage(null)}
+              aria-label="Close full menu"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:border-amber-400 hover:text-amber-400"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Main Menu Page Viewer */}
+          <div
+            className="relative flex w-full max-w-4xl items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() =>
+                setFullMenuPage(
+                  (fullMenuPage - 1 + FULL_MENU_IMAGES.length) % FULL_MENU_IMAGES.length,
+                )
+              }
+              aria-label="Previous menu page"
+              className="absolute left-1 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white transition hover:border-amber-400 hover:text-amber-400 sm:left-3 sm:h-11 sm:w-11"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+
+            <div className="max-h-[70vh] w-full overflow-auto rounded-2xl border border-white/15 bg-[#120C08] shadow-luxury">
+              <img
+                src={currentMenuImage.src}
+                alt={`FTT Cafe & Restaurants ${currentMenuImage.title}`}
+                className="mx-auto max-h-[68vh] w-auto object-contain"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setFullMenuPage((fullMenuPage + 1) % FULL_MENU_IMAGES.length)}
+              aria-label="Next menu page"
+              className="absolute right-1 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white transition hover:border-amber-400 hover:text-amber-400 sm:right-3 sm:h-11 sm:w-11"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Page Thumbnails Strip */}
+          <div
+            className="mt-3 flex w-full max-w-4xl gap-2 overflow-x-auto pb-1"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {FULL_MENU_IMAGES.map((page, idx) => (
+              <button
+                key={page.id}
+                type="button"
+                onClick={() => setFullMenuPage(idx)}
+                className={`relative shrink-0 overflow-hidden rounded-lg border-2 transition ${
+                  idx === fullMenuPage
+                    ? 'border-[#E88B1E] ring-2 ring-[#E88B1E]/40'
+                    : 'border-white/15 opacity-65 hover:opacity-100'
+                }`}
+              >
+                <img
+                  src={page.src}
+                  alt={page.title}
+                  className="h-14 w-11 object-cover sm:h-16 sm:w-12"
+                />
+                <span className="absolute inset-x-0 bottom-0 bg-black/70 py-0.5 text-center text-[10px] font-semibold text-white">
+                  {idx + 1}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       )}

@@ -53,6 +53,19 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
+export const FULL_MENU_IMAGES = [
+  { id: 'menu-01', title: 'Menu Page 1', src: 'images/menu/menu-01.png' },
+  { id: 'menu-02', title: 'Menu Page 2', src: 'images/menu/menu-02.png' },
+  { id: 'menu-03', title: 'Menu Page 3', src: 'images/menu/menu-03.png' },
+  { id: 'menu-04', title: 'Menu Page 4', src: 'images/menu/menu-04.png' },
+  { id: 'menu-05', title: 'Menu Page 5', src: 'images/menu/menu-05.png' },
+  { id: 'menu-06', title: 'Menu Page 6', src: 'images/menu/menu-06.png' },
+  { id: 'menu-07', title: 'Menu Page 7', src: 'images/menu/menu-07.png' },
+  { id: 'menu-08', title: 'Menu Page 8', src: 'images/menu/menu-08.png' },
+  { id: 'menu-09', title: 'Menu Page 9', src: 'images/menu/menu-09.png' },
+  { id: 'menu-10', title: 'Menu Page 10', src: 'images/menu/menu-10.png' },
+];
+
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: 'starters',
